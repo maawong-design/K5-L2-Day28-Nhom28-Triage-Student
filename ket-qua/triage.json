@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "01-size-L1101-0",
+    "root_cause": "LBL",
+    "evidence": "Nhảy diện tích nhãn 13,06 m² trong 6 frame; hộp nhãn có 215-344 điểm và IoU v2 0,576. Nhãn không ổn định nên ưu tiên LBL; kiểm lại kích thước LiDAR tại frame 0 và 5 để loại MDL."
+  },
+  {
+    "ep": "05-id-L1230-16",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1230 có 235 điểm, cách 17,86 m; dự đoán đổi từ ID 20119 sang 20165 với IoU 0,846. V1 không tạo episode này; kiểm tra tracker v2 là phép đo phân biệt với SNS."
+  },
+  {
+    "ep": "03-cls-L1112-7",
+    "root_cause": "LBL",
+    "evidence": "IoU 0,931, 1038 điểm và kích thước nhãn/dự đoán gần trùng (4,31/1,82/1,94 so với 4,37/1,79/2,06), nhưng nhãn lớp 1 và dự đoán lớp 2. V1 cũng có episode này; xác nhận class bằng điểm LiDAR trước khi kết luận MDL."
+  },
+  {
+    "ep": "04-id-P20164-23",
+    "root_cause": "MDL",
+    "evidence": "Track dự đoán 20164 duy trì 529 điểm, cách 18,49 m và IoU 0,870 với hai track nhãn 1287/1289. V1 không tạo episode này; lỗi gán ID thuộc tracker v2, kiểm lại chuyển tiếp track ở frame 22-24."
+  },
+  {
+    "ep": "04-yaw-L1282-21",
+    "root_cause": "LBL",
+    "evidence": "Hướng nhãn nhảy 160,8° trong 3 frame, dù chỉ 14-19 điểm và cách 36,62 m. Nhảy hướng trực tiếp trên nhãn là bằng chứng LBL; đo lại hướng LiDAR tại frame 21-23 để loại SNS."
+  },
+  {
+    "ep": "04-cls-L1268-20",
+    "root_cause": "LBL",
+    "evidence": "Hướng nhãn nhảy 175,3° trong 4 frame; kích thước gần giữ (4,30/1,74/1,47), IoU 0,841 và 92-147 điểm. Nhãn đổi class 1->2 đồng thời lật hướng, nên ưu tiên LBL và cần kiểm class LiDAR."
+  },
+  {
+    "ep": "02-id-L1319-46",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn 1319 chỉ có 13 điểm ở 44,36 m, IoU 0,431 và dự đoán đổi từ ID 20203 sang 20221. Dữ liệu thưa/xa làm tăng khả năng mất liên kết; phép đo phân biệt là so sánh tracker trên 2 frame lân cận."
+  },
+  {
+    "ep": "05-id-L1471-39",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1471 có 387-446 điểm, cách 24,29 m và IoU 0,825; dự đoán đổi ID 20358/20369 trong 2 frame. V1 cũng lỗi tại cùng track; đây là lỗi liên kết bền vững của mô hình, cần kiểm lại ID ở frame 38-41."
+  },
+  {
+    "ep": "05-id-L1427-33",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn 1427 chỉ có 13 điểm ở 52,81 m, IoU 0,854 và dự đoán đổi ID 20300/20309. Cường độ điểm rất thấp ở xa làm SNS là giả thuyết chính; đối chiếu tracker ở frame 32-34 để loại MDL."
+  },
+  {
+    "ep": "03-id-L1307-37",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1307 có 218 điểm, cách 16,06 m và IoU 0,934; dự đoán đổi ID 20195/20219 tại 1 frame. V1 không tạo episode này, nên ưu tiên lỗi tracker v2 và kiểm lại ID ở frame 36-38."
+  },
+  {
+    "ep": "05-id-L1490-40",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1490 có 505 điểm, cách 23,12 m và IoU 0,895; dự đoán đổi ID 20358/20369. V1 cũng có episode này, nên lỗi liên kết tái diễn; kiểm lại track tương ứng ở hai phiên bản."
+  },
+  {
+    "ep": "01-cls-L1350-40",
+    "root_cause": "MDL",
+    "evidence": "IoU 0,834, 56-94 điểm, khoảng cách 42,20 m; nhãn lớp 1 và dự đoán lớp 2 trong 2 frame. V1 cũng có episode này; class dự đoán sai dù hộp khớp tốt, cần kiểm đầu ra class trên frame 40-43."
+  },
+  {
+    "ep": "03-id-L1136-8",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1136 có 1815 điểm, cách 6,42 m và IoU 0,932; dự đoán đổi từ ID 20027 sang 20028 tại frame 8. V1 không tạo episode này; đây là lỗi tracker v2 gần xe, kiểm lại ID ở frame 7-9."
+  },
+  {
+    "ep": "04-id-P20225-39",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán 20225 có 266 điểm, cách 37,43 m và IoU 0,915 với hai track nhãn 1358/1361. Track dự đoán ổn định nhưng nhãn đổi ID; xác nhận LiDAR và ID nhãn ở frame 38-40, vì SNS còn khả năng ở 37 m."
+  },
+  {
+    "ep": "05-cls-L1471-39",
+    "root_cause": "MDL",
+    "evidence": "IoU 0,706, 387 điểm, khoảng cách 25,43 m; nhãn lớp 1 và dự đoán lớp 2. V1 cũng có episode này; hộp khớp tốt nhưng class sai, cần kiểm điểm đặc trưng class ở frame 39."
+  },
+  {
+    "ep": "04-size-L1351-30",
+    "root_cause": "LBL",
+    "evidence": "Nhảy diện tích nhãn 3,96 m² trong 5 frame; kích thước nhãn 5,36/2,43/2,09 đổi thành 3,95/1,82/1,58, IoU 0,549. V1 cũng có episode này; kiểm kích thước LiDAR để xác nhận nhãn không ổn định."
+  },
+  {
+    "ep": "01-yaw-L1416-50",
+    "root_cause": "MDL",
+    "evidence": "Hướng nhãn chỉ nhảy 6,9° trong 4 frame, nhưng IoU 0,670 và lệch hướng cặp vượt 90°; 31-35 điểm ở 30,00 m. V1 không tạo episode này; ưu tiên lỗi hướng của mô hình, kiểm lại yaw dự đoán ở frame 50-53."
+  },
+  {
+    "ep": "05-id-P20358-39",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán 20358 có 383-449 điểm, cách 24,31 m và IoU 0,922; hai track nhãn 1471/1490 đổi ID trên cùng track dự đoán. V1 không có episode này; xác nhận ID nhãn ở frame 38-41 để loại MDL."
+  },
+  {
+    "ep": "02-size-L1140-4",
+    "root_cause": "LBL",
+    "evidence": "Nhảy diện tích nhãn 8,40 m² trong 9 frame; kích thước nhãn 11,99/2,79/3,23 đổi thành 7,33/2,84/3,25, IoU 0,565. V1 không tạo episode này; kiểm lại hộp LiDAR tại frame 4 và 13."
+  },
+  {
+    "ep": "01-id-P20260-56",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán 20260 có 83-107 điểm, cách 34,38 m và IoU 0,793; ba track nhãn 1385/1404/1434 đổi ID trên track dự đoán. V1 không có episode này; xác nhận chuyển track nhãn ở frame 55-58."
+  },
+  {
+    "ep": "01-cls-L1339-43",
+    "root_cause": "MDL",
+    "evidence": "IoU 0,745, 125 điểm, khoảng cách 36,73 m; nhãn lớp 2 và dự đoán lớp 1. V1 cũng có episode này; lỗi class tái diễn dù hộp khớp, cần kiểm đầu ra class ở frame 43."
+  },
+  {
+    "ep": "03-size-L1363-50",
+    "root_cause": "LBL",
+    "evidence": "Nhảy diện tích nhãn 2,13 m² trong 9 frame; kích thước nhãn 12,40/2,87/2,91 đổi thành 7,65/2,85/2,90, IoU 0,573. V1 không tạo episode này; kích thước nhãn biến đổi rõ, cần kiểm LiDAR ở frame 50-59."
+  },
+  {
+    "ep": "03-id-L1329-51",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1329 có 78 điểm, cách 22,23 m và IoU 0,907; dự đoán đổi ID 20236/20246. V1 cũng tạo episode ở frame 47 và 51; lỗi liên kết tái diễn, kiểm lại tracker ở frame 50-52."
+  },
+  {
+    "ep": "03-id-L1111-5",
+    "root_cause": "PRC",
+    "evidence": "Track nhãn 1111 chỉ có 12 điểm ở 33,36 m, IoU 0,740 và nằm sát khoảng đứt dữ liệu; dự đoán đổi ID 20009/20034. V1 cũng có episode này; cần so sánh tỷ lệ đổi ID trong 2 frame quanh đứt và ở phần còn lại trước khi chọn SNS hoặc MDL."
+  },
+  {
+    "ep": "03-fp-P20125-22",
+    "root_cause": "PRC",
+    "evidence": "Episode kéo 5 frame sát khoảng đứt, 97 episode khác chồng ở vùng này; điểm trong hộp dự đoán giảm từ 279 điểm trung vị xuống 8 điểm tối thiểu, khoảng cách 17,08 m. V1 không có episode này; cần đếm track lỗi trong 2 frame quanh đứt để phân biệt PRC với SNS."
+  },
+  {
+    "ep": "03-miss-L1336-39",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1336 có 0 điểm trong cả 12 frame, khoảng cách 18,91 m và V1 cũng bỏ sót. Hộp nhãn không có điểm LiDAR là bằng chứng trực tiếp của LBL; kiểm lại nhãn trên frame 39-50."
+  },
+  {
+    "ep": "04-miss-L1337-29",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn 1337 có 14-15 điểm, cách 43,05 m và kéo 3 frame; V1 bỏ sót ở frame 35, không ở frame 29-31. Dữ liệu thưa/xa hỗ trợ SNS; kiểm lại điểm tại frame 29-31 để loại MDL."
+  },
+  {
+    "ep": "05-fp-P20128-12",
+    "root_cause": "SNS",
+    "evidence": "Dự đoán track 20128 có 31-69 điểm, cách 37,03 m, score 0,927 và kéo 3 frame; V1 không có episode này. Độ tin cậy cao nhưng dữ liệu xa/thưa khiến SNS là giả thuyết chính, cần kiểm xem có vật thật trong LiDAR."
+  },
+  {
+    "ep": "03-miss-L1259-48",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1259 có 0 điểm trong 3 frame, cách 19,67 m; V1 cũng có episode tại frame 48. Hộp nhãn không có điểm LiDAR là bằng chứng LBL, không phải lỗi v2."
+  },
+  {
+    "ep": "03-miss-L1337-39",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1337 có 0 điểm trong 14 frame, hướng nhãn nhảy 179,1° và khoảng cách 32,67 m; V1 cũng có episode này. Nhãn vừa không có điểm vừa lật hướng, ưu tiên LBL và kiểm lại LiDAR."
+  },
+  {
+    "ep": "05-miss-L1514-44",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1514 có 0 điểm trong 3 frame và nhảy diện tích 8,5 m²; V1 cũng có episode này. Hai dấu hiệu nhãn trực tiếp cho thấy LBL, cần kiểm kích thước LiDAR ở frame 44-46."
+  },
+  {
+    "ep": "04-miss-L1105-0",
+    "root_cause": "PRC",
+    "evidence": "Episode 3 frame ở ngay khoảng đứt, 46-88 điểm trung vị, khoảng cách 19,34 m; V1 không có episode này. Dữ liệu vẫn có điểm nhưng lỗi dồn ở đứt nên ưu tiên PRC; đối chiếu v1 và số track lỗi trong 2 frame quanh đứt."
+  },
+  {
+    "ep": "03-miss-L1248-21",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1248 có 0 điểm trong 3 frame, cách 38,51 m và sát khoảng đứt; V1 cũng có episode. Dù gần đứt, 0 điểm LiDAR là bằng chứng trực tiếp của LBL; cần kiểm lại nhãn trước khi gán PRC."
+  },
+  {
+    "ep": "03-miss-L1259-22",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1259 có 0 điểm trong 7 frame, cách 60,55 m và sát khoảng đứt; V1 cũng có episode. Nhãn không có điểm ở xa là lỗi nhãn, còn khả năng PRC cần kiểm bằng tỷ lệ track lỗi quanh đứt."
+  },
+  {
+    "ep": "04-miss-L1201-8",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1201 có 0 điểm trong 5 frame, khoảng cách 20,08 m và sát khoảng đứt; V1 cũng có episode. Không có điểm LiDAR trong hộp là bằng chứng LBL; đo tần suất lỗi quanh đứt để loại PRC."
+  },
+  {
+    "ep": "01-miss-L1239-24",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1239 có 40-420 điểm, cách 11,89 m và kéo 3 frame; V1 không có episode này. Vật gần, đủ điểm, không sát đứt nên ưu tiên mô hình; kiểm lại recall của v1/v2 tại frame 24-26."
+  },
+  {
+    "ep": "04-miss-L1259-21",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn 1259 có 0-97 điểm, trung vị 97, cách 17,86 m và kéo 4 frame; V1 bỏ sót ở frame 24, không ở 21-23. Vật đủ điểm và không sát đứt, nên ưu tiên lỗi mô hình; kiểm lại điểm ở frame 21-24."
+  },
+  {
+    "ep": "01-miss-L1242-22",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1242 có 14-40 điểm, cách 21,90 m và hướng nhãn nhảy 150,0° trong 5 frame; V1 không có episode này. Nhãn lật hướng rõ ràng là LBL; kiểm lại hướng LiDAR tại frame 22-27."
+  },
+  {
+    "ep": "04-miss-L1183-11",
+    "root_cause": "LBL",
+    "evidence": "Track nhãn 1183 có 0 điểm trong 13 frame, khoảng cách 17,92 m; V1 cũng có episode này. Hộp nhãn không có điểm LiDAR là bằng chứng trực tiếp của LBL, cần kiểm lại nhãn ở frame 11-24."
+  },
+  {
+    "ep": "05-fp-P20027-10",
+    "root_cause": "LBL",
+    "evidence": "Dự đoán track 20027 có 1117-1169 điểm, cách 10,61 m và score 0,948 trong 5 frame; V1 cũng có episode này. Dự đoán gần, rất dày điểm nhưng không có nhãn tương ứng, nên ưu tiên nhãn thiếu và xác nhận bằng LiDAR."
+  }
+]

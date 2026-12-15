@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "01-cls-L1339-43",
+    "root_cause": "LBL",
+    "evidence": "cls 1 frame, trung vị 125 điểm LiDAR (nhỏ nhất 125), cách xe 36,7 m, không sát khoảng đứt. Nghiêng về LBL vì v1 và v2 cho cùng class và cùng khác nhãn ở 100% số frame so được; nhãn không đổi trong track. Chưa loại trừ MDL nếu hai bản có cùng thiên lệch; đo class bằng điểm LiDAR."
+  },
+  {
+    "ep": "03-size-L1363-50",
+    "root_cause": "LBL",
+    "evidence": "size 9 frame, trung vị 798,5 điểm LiDAR (nhỏ nhất 21), cách xe 29,6 m, không sát khoảng đứt. Nghiêng về LBL vì kích thước nhãn trong episode lệch 1,23 lần so với trung vị của track (14 frame). Chưa loại trừ MDL; đo lại kích thước bằng điểm LiDAR."
+  },
+  {
+    "ep": "03-id-L1329-51",
+    "root_cause": "MDL",
+    "evidence": "id 1 frame, trung vị 78 điểm LiDAR (nhỏ nhất 78), cách xe 22,2 m, không sát khoảng đứt. Nghiêng về MDL vì nhãn liên tục, đủ điểm, không sát khoảng đứt mà v2 vẫn đổi ID; v1 mắc cùng lỗi ở 1/1 frame. Chưa loại trừ LBL; so vị trí vật ở hai frame liền kề."
+  },
+  {
+    "ep": "03-id-L1111-5",
+    "root_cause": "PRC",
+    "evidence": "id 1 frame, trung vị 12 điểm LiDAR (nhỏ nhất 12), cách xe 33,4 m, sát khoảng đứt. Nghiêng về PRC vì đổi ID sát khoảng đứt dữ liệu; 3 track đổi ID quanh frame này; v1 mắc cùng lỗi ở 1/1 frame. Chưa loại trừ MDL; xem v2 có đổi ID ở các đoạn không đứt không."
+  },
+  {
+    "ep": "03-fp-P20125-22",
+    "root_cause": "PRC",
+    "evidence": "fp 5 frame, trung vị 279 điểm LiDAR (nhỏ nhất 8), cách xe 17,1 m, sát khoảng đứt. Nghiêng về PRC vì sát khoảng đứt dữ liệu, 38,2 track lỗi mỗi frame so với trung bình 8,8 của sequence. Chưa loại trừ MDL; xem frame không đứt."
+  },
+  {
+    "ep": "03-miss-L1336-39",
+    "root_cause": "LBL",
+    "evidence": "miss 12 frame, trung vị 0 điểm LiDAR (nhỏ nhất 0), cách xe 18,9 m, không sát khoảng đứt. Nghiêng về LBL vì cả track nhãn không có điểm LiDAR nào dù ở gần. Chưa loại trừ SNS nếu vật bị che; xem có vật chắn giữa xe và hộp không."
+  },
+  {
+    "ep": "04-miss-L1337-29",
+    "root_cause": "MDL",
+    "evidence": "miss 3 frame, trung vị 15 điểm LiDAR (nhỏ nhất 14), cách xe 43 m, không sát khoảng đứt. Nghiêng về MDL vì hộp đủ điểm, nhãn ổn định, v1 bắt được ở 3/3 frame mà v2 bỏ sót. Chưa loại trừ SNS nếu vật bị che một phần; xem đồ thị số điểm."
+  },
+  {
+    "ep": "05-fp-P20128-12",
+    "root_cause": "LBL",
+    "evidence": "fp 3 frame, trung vị 69 điểm LiDAR (nhỏ nhất 31), cách xe 37 m, không sát khoảng đứt. Nghiêng về LBL vì hộp có 69 điểm và v1 cũng thấy vật ở đây (3/3 frame), nên có thể nhãn bỏ sót vật. Chưa loại trừ MDL; xem đám điểm có hình dạng vật cần gán không."
+  },
+  {
+    "ep": "03-miss-L1259-48",
+    "root_cause": "SNS",
+    "evidence": "miss 3 frame, trung vị 0 điểm LiDAR (nhỏ nhất 0), cách xe 19,7 m, không sát khoảng đứt. Nghiêng về SNS vì hộp không có điểm LiDAR trong episode; trung vị cả track là 20 điểm. Chưa loại trừ LBL nếu hộp đặt sai chỗ; xem có đám điểm lệch cạnh hộp không."
+  },
+  {
+    "ep": "03-miss-L1337-39",
+    "root_cause": "LBL",
+    "evidence": "miss 14 frame, trung vị 0 điểm LiDAR (nhỏ nhất 0), cách xe 32,7 m, không sát khoảng đứt. Nghiêng về LBL vì cả track nhãn không có điểm LiDAR nào dù ở gần. Chưa loại trừ SNS nếu vật bị che; xem có vật chắn giữa xe và hộp không."
+  }
+]
