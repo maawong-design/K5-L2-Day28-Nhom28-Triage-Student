@@ -12,7 +12,7 @@
 | T4 | Phân loại 10 episode (phần #21–30): LBL 5, MDL 2, PRC 2, SNS 1 | `triage.json`, gửi qua kênh nội bộ |
 | T4 | Đối chiếu 10 episode #21–30 với bản do P2 gán: cùng mã 6, khác mã 4. Xem lại 4 ca và giữ mã ban đầu | Danh sách 4 ca gửi P2 để chốt |
 | T4 | Phản biện 5 episode trong phần #31–40 của P4: đồng ý với mã của nhóm ở cả 5. Script đo độc lập nghiêng về mã khác ở 5 ca này, nên tôi đề nghị ghi thêm giả thuyết còn lại vào bằng chứng | Ghi chú gửi P2 và P4 qua kênh nội bộ |
-| T5 | Dẫn việc sửa nhãn: duyệt 30 dòng đề xuất, giữ 24 thao tác, sửa 44 hộp | `fixes.csv`, gửi qua kênh nội bộ |
+| T5 | Dẫn việc sửa nhãn: duyệt 30 dòng đề xuất, giữ 24 thao tác, sửa 44 hộp | [`fixes.csv`](../../ket-qua/fixes.csv), tag `fixes-d28` |
 
 **Cách chọn nhãn để sửa.** Script quét 6.816 hộp nhãn của 1.763 track, chỉ dùng nhãn, chuyển động xe và điểm LiDAR, không dùng dự đoán v2. Script nêu 810 nghi vấn; sau khi siết điều kiện còn 66 dòng, trong đó 30 dòng được đề xuất. Tôi duyệt trên hình điểm LiDAR và giữ 24: 15 `set_yaw`, 3 `set_size`, 3 `merge`, 2 `delete_label`, 1 `set_class`.
 
