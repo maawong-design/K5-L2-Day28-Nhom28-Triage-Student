@@ -21,7 +21,19 @@ Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách 
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+`fixes.csv` có 24 thao tác, sửa 44 hộp nhãn. Script quét 6.816 hộp nhãn bằng nhãn, chuyển động xe và điểm LiDAR, không dùng dự đoán v2. Từ 810 nghi vấn, 66 dòng đạt điều kiện chặt; P3 duyệt trên hình điểm LiDAR và giữ 24.
+
+| Dòng | Thao tác | Lý do | Phép đo |
+| --- | --- | --- | --- |
+| 1–3 | `set_size` | Kích thước nhảy ở một số frame, trong khi đa số frame của track gần như bằng nhau | Lệch tối đa 1,39–2,05 lần so với trung vị của track |
+| 4–18 | `set_yaw` | Hướng lật ở đúng một frame, các frame trước và sau thống nhất với nhau | Lệch 170–180° so với ít nhất 3 hộp lân cận, đã bù chuyển động xe |
+| 19 | `set_class` | Class đổi giữa track dù là cùng một vật | 12/15 frame mang cùng một class |
+| 20–21 | `delete_label` | Hai nhãn chồng lên một vật; giữ track dài hơn | IoU trung vị 0,94–0,96 |
+| 22–24 | `merge` | Track bị đứt rồi tiếp tục bằng ID mới | Lệch 0,06–0,26 m so với vị trí ngoại suy; kích thước chênh không quá 1,05 lần |
+
+**Không sửa:** 649 hộp nhãn không có điểm LiDAR. Nhiều hộp nằm sau vật khác, và nhóm chưa có đủ bằng chứng để phân biệt nhãn ma với vật bị che. Khuyến nghị kiểm lại bằng ảnh camera.
+
+Phần chất lượng nhãn khôi phục: chờ coach trả kết quả.
 
 ## Phát hiện
 
