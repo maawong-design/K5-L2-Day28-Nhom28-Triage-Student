@@ -5,7 +5,7 @@
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Nhân Thành Long | 2A202603310 | P3 · Trưởng sửa nhãn, kiêm điều phối | Giữ `fixes.csv`; giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật; phân loại 10 episode và phản biện ít nhất 5 |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
