@@ -7,6 +7,7 @@
 | --- | --- | --- | --- |
 | Nguyễn Nhân Thành Long | 2A202603310 | P3 · Trưởng sửa nhãn, kiêm điều phối | Giữ `fixes.csv`; giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật; phân loại 10 episode và phản biện ít nhất 5 |
 | Mai Văn Phong | 2A202603256 | P4 · Trưởng báo cáo | T4: phân loại 10 episode, phản biện chéo ≥5; T6: báo cáo, quyết định, slide và báo cáo cá nhân |
+| Bạch Sỹ Núi | 2A202603267 | Thành viên vào sau · Nâng cao A | `ket-qua/cvat_features.md`; báo cáo cá nhân |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
